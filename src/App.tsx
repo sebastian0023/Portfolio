@@ -51,6 +51,7 @@ const projects = [
     description: 'Serverless gym tracker with API responses under 200 ms using SQS queues, DLQ fault tolerance, Terraform infrastructure, and Amazon Bedrock for AI-powered workout generation.',
     tech: ['AWS', 'React', 'TypeScript', 'Vite', 'Tailwind', 'SQS', 'Terraform', 'Bedrock'],
     color: 'from-[#e5eddf] to-[#f5f1e8]',
+    repository: 'https://github.com/sebastian0023/void',
   },
   {
     number: '02',
@@ -59,6 +60,7 @@ const projects = [
     description: 'Fully event-driven AWS backend with automatic scaling, zero idle infrastructure cost, and static frontend delivery through CloudFront and S3.',
     tech: ['AWS Lambda', 'Cognito', 'DynamoDB', 'S3', 'CloudFront'],
     color: 'from-[#dfecef] to-[#f5f1e8]',
+    repository: 'https://github.com/sebastian0023/FriendsFinders',
   },
   {
     number: '03',
@@ -67,6 +69,25 @@ const projects = [
     description: 'Marketplace platform with CI/CD auto-deployments, Cloudflare Workers backend, D1 database, and structured log observability using Axiom.',
     tech: ['Cloudflare Pages', 'Workers', 'D1', 'GitHub Actions', 'Axiom'],
     color: 'from-[#f0e3db] to-[#f5f1e8]',
+    repository: 'https://github.com/programamos-tech/casa-artesanal',
+  },
+  {
+    number: '04',
+    title: 'Generador de Diagramas',
+    label: 'Cloud Architecture Diagram Tool',
+    description: 'Full-stack diagram editor that generates Mermaid architecture diagrams, persists projects in PostgreSQL, and provisions its AWS deployment with Terraform.',
+    tech: ['Angular', 'Express', 'Prisma', 'PostgreSQL', 'Docker', 'AWS', 'Terraform'],
+    color: 'from-[#e8e3ef] to-[#f5f1e8]',
+    repository: 'https://github.com/sebastian0023/Generador_Diagramas',
+  },
+  {
+    number: '05',
+    title: 'Proyecto BNR',
+    label: 'Polyglot Database Platform',
+    description: 'Python application that coordinates MongoDB, Cassandra, and Dgraph to load, query, and synchronize user data across document, wide-column, and graph databases.',
+    tech: ['Python', 'MongoDB', 'Cassandra', 'Dgraph', 'Docker'],
+    color: 'from-[#e8eadb] to-[#f5f1e8]',
+    repository: 'https://github.com/sebastian0023/Proyecto-BNR',
   },
 ]
 
@@ -287,15 +308,33 @@ function Projects() {
             <article key={project.title} className={`group relative flex min-h-[28rem] flex-col overflow-hidden rounded-3xl border border-ink/10 bg-gradient-to-br ${project.color} p-7 shadow-[0_14px_35px_rgba(50,62,53,.06)] transition duration-500 hover:-translate-y-2 hover:border-ink/18 hover:shadow-[0_22px_50px_rgba(50,62,53,.12)]`}>
               <div className="mb-12 flex items-center justify-between">
                 <span className="font-display text-xs tracking-[0.2em] text-ink/36">{project.number} / PROJECT</span>
-                <span className="rounded-full border border-ink/10 bg-white/30 p-2.5 text-ink/40 transition duration-300 group-hover:border-mint/25 group-hover:bg-mint group-hover:text-white"><ArrowRight size={16} /></span>
+                <a
+                  href={project.repository}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${project.title} repository on GitHub`}
+                  className="rounded-full border border-ink/10 bg-white/30 p-2.5 text-ink/40 transition duration-300 hover:border-mint/25 hover:bg-mint hover:text-white"
+                >
+                  <Github size={16} />
+                </a>
               </div>
               <div>
                 <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-mint">{project.label}</p>
                 <h3 className="font-display text-3xl font-semibold tracking-[-0.045em] text-ink">{project.title}</h3>
                 <p className="mt-5 text-sm leading-7 text-ink/58">{project.description}</p>
               </div>
-              <div className="mt-auto flex flex-wrap gap-2 pt-9">
-                {project.tech.map((tech) => <span key={tech} className="rounded-full border border-ink/9 bg-white/38 px-2.5 py-1.5 text-[10px] text-ink/55">{tech}</span>)}
+              <div className="mt-auto pt-9">
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((tech) => <span key={tech} className="rounded-full border border-ink/9 bg-white/38 px-2.5 py-1.5 text-[10px] text-ink/55">{tech}</span>)}
+                </div>
+                <a
+                  href={project.repository}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink/48 transition-colors hover:text-mint"
+                >
+                  View repository <ExternalLink size={13} />
+                </a>
               </div>
             </article>
           ))}
